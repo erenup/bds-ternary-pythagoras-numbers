@@ -1,0 +1,8 @@
+[PASS] LB  four explicit real points lie on X
+[PASS] LB  their vanishing space has dimension 7
+[PASS] LB  Sym^2 W has 28 generators and rank 28 in R_2
+[PASS] LB  the four-point Gram map is injective, so the identity Gram matrix has rank 7
+[PASS] NC3  three points give dim W = 8 and a nontrivial Gram kernel
+[PASS] NCX  four points with a common x lie on X
+[PASS] NCX  the common-x control has dim W = 8 and a nontrivial Gram kernel
+RESULT: PASS (7 checks, 0 failed)

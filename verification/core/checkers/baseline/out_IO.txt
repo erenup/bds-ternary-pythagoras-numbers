@@ -1,0 +1,89 @@
+[PASS] LA  inertia of [[2,1,0],[1,0,3],[0,3,-5]] is (2,1,0) (leading minors 2, -1, -13): (2, 1, 0)
+[PASS] LA  inertia of the hyperbolic plane is (1,1,0)
+[PASS] LA  inertia of [[1,2],[2,4]] is (1,0,1)
+[PASS] LA  rank / kernel of a 3 x 4 matrix of rank 2
+[PASS] LA  intersection of two planes in Q^4 is the line through (1,1,0,2)
+[PASS] NC  inertia() rejects a non-symmetric matrix
+[PASS] P3  4079 Gorenstein h-vectors (2 <= d <= 10): degree sets from the Hilbert series are self-dual
+[PASS] P3  identity 2 DT(d) = #{q_i <= d+1} - #{q_i >= d+2} - 1 holds for all of them
+[PASS] P3  number of admissible degree types for 2d = 8..20: [1, 3, 7, 18, 48, 116, 272]
+[PASS] P3  every admissible type has DT(d) = T(d) - T(d-1) >= 1: minima [1, 1, 1, 1, 1, 1, 1]
+[PASS] NC  h-vectors with DT(d) = 0 exist (2035 of 4079), none of them is admissible
+[PASS] NC  h-vector (1,3,6,9,10,9,6,3,1): generators [3, 4, 4], relations [7, 7, 8]
+[PASS] GEN  instance A (3,4,4): Hilbert function [1, 3, 6, 9, 10, 9, 6, 3, 1] is symmetric with T(2d) = 1, T(2d+1) = 0
+[PASS] GEN  instance A (3,4,4), pencil at c = (0, 0, 1): J_d does not vanish at c; dim J_i/m_1 J_{i-1} = 1 - D2T(i) for i = 1..d+2: [0, 0, 1, 3, 3, 3]
+[PASS] GEN  instance A (3,4,4), c = (0, 0, 1): sigma = 1 = d - DT(d-1); dim m_1 J_{d-1} = 2 = dim J_d - 1 + D2T(d)
+[PASS] GEN  instance A (3,4,4), pencil at c = (-2, 1, 1): J_d does not vanish at c; dim J_i/m_1 J_{i-1} = 1 - D2T(i) for i = 1..d+2: [0, 0, 1, 3, 3, 3]
+[PASS] GEN  instance A (3,4,4), c = (-2, 1, 1): sigma = 1 = d - DT(d-1); dim m_1 J_{d-1} = 2 = dim J_d - 1 + D2T(d)
+[PASS] NC  instance A (3,4,4): the formula with DT in place of D2T is false (control)
+[PASS] GEN  instance B (4,4,5): Hilbert function [1, 3, 6, 10, 13, 14, 13, 10, 6, 3, 1] is symmetric with T(2d) = 1, T(2d+1) = 0
+[PASS] GEN  instance B (4,4,5), pencil at c = (0, 0, 1): J_d does not vanish at c; dim J_i/m_1 J_{i-1} = 1 - D2T(i) for i = 1..d+2: [0, 0, 0, 2, 3, 3, 3]
+[PASS] GEN  instance B (4,4,5), c = (0, 0, 1): sigma = 2 = d - DT(d-1); dim m_1 J_{d-1} = 4 = dim J_d - 1 + D2T(d)
+[PASS] GEN  instance B (4,4,5), pencil at c = (-2, 1, 1): J_d does not vanish at c; dim J_i/m_1 J_{i-1} = 1 - D2T(i) for i = 1..d+2: [0, 0, 0, 2, 3, 3, 3]
+[PASS] GEN  instance B (4,4,5), c = (-2, 1, 1): sigma = 2 = d - DT(d-1); dim m_1 J_{d-1} = 4 = dim J_d - 1 + D2T(d)
+[PASS] NC  instance B (4,4,5): the formula with DT in place of D2T is false (control)
+[PASS] ID  explicit C = C1 + i C2 (2 x 2, linear forms): C1^T C2 = C2^T C1, Pi = C1^T C1 + C2^T C2 = [[[37, 0, 10], [-10, 0, -1]], [[-10, 0, -1], [8, 0, 5]]]
+[PASS] ID  doubling identity |C1 e - C2 e'|^2 + |C2 e + C1 e'|^2 = e^T Pi e + e'^T Pi e' on test vectors
+[PASS] NC  control pair without C1^T C2 = C2^T C1 (the hypothesis (2.1) is not automatic)
+[PASS] T1  the reference functional has inertia (1,9,0) on S_3: (1, 9, 0)
+[PASS] NC  [NC3] ternary weights: pos = 3 > 2 = s * pos(Q_L)  (Theorem 1 fails for three variables)
+[PASS] T1  binary weights (x3 removed from the l_j): inertia (1, 11, 0), pos <= 2 and neg <= 18
+[PASS] T1  24 pseudo-random instances (d = 3, 4; s <= 3 columns of degrees 1, 2; up to s+3 rows): pos(q) <= s pos(Q_L) and neg(q) <= s neg(Q_L); largest excess 0, -4
+[PASS] IDX  A (3,4,4), U = J_4: J_{2d} is a hyperplane (T(2d) = 1)
+[PASS] IDX  A (3,4,4), U = J_4: inertia of Q_L on S_d is (1, 9, 5); radical = J_d (dim 5); T(d) = 10, DT(d) = 1; required signature (1, 9)
+[PASS] IDX  A (3,4,4), U = J_4: dim U = d + 1 = 5, U inside J_d
+[PASS] IDX  A (3,4,4), U = J_4: sigma = 1, dim m_1 J_{d-1} = 2, r = dim(U ∩ m_1 J_{d-1}) = 2 >= d + D2T(d) = 2, r - sigma = 1 >= DT(d) = 1
+[PASS] IDX  A (3,4,4), U = J_4: adapted basis of U has d + 1 elements
+[PASS] IDX  A (3,4,4), U = J_4: h_k = sum_i m_ki a_i (k < r) with binary forms m_ki in x1, x2; Mc is 2 x 1
+[PASS] IDX  A (3,4,4), U = J_4: Theorem 1 for Pi = Mc^T Mc: inertia of q is (1, 8, 1); pos <= sigma n_+ = 1, neg <= sigma n_- = 9
+[PASS] IDX  A (3,4,4), U = J_4: the count of rows would only give pos <= 2, neg <= 18 (r = 2 rows)
+[PASS] IDX  A (3,4,4), U = J_4: U S_d = J_{2d} (rank 44 = N(2d) - 1), dim Syz = 31
+[PASS] IDX  A (3,4,4), U = J_4: inertia of F on Syz (adapted frame orthonormal) is (2, 19, 10): pos >= DT n_+ = 1 and neg >= DT n_- = 9; so the second-order condition (B2) fails for L and for -L
+[PASS] IDX  A (3,4,4), U = J_4: dim N = 21, dim N^perp = 29 (sum (d+1) T(d) = 50); inertia of F on N^perp is (3, 26, 25)
+[PASS] IDX  A (3,4,4), U = J_4: Theorem 2: pos(F|N^perp) = 3 <= (sigma + d + 1 - r) n_+ = 4 <= (d + 1 - DT) n_+ = 4 < (d+1) n_+ = 5; neg(F|N^perp) = 26 <= 36
+[PASS] IDX  A (3,4,4), U = J_4: dim N^perp = N(2d) - 1 - dim(U J_d) = 29  (dim U J_d = 15, dim J_d J_d = 15)
+[PASS] IDX  A (3,4,4), U = J_4: U J_d = J_d J_d, and for every phi in N^perp, (phi_k)_{k<r} = Mc e for some e (mod J_d): beta is S-linear on m_1 J_{d-1}
+[PASS] IDX  A (3,4,4), U = J_4: second Euclidean structure on U: inertia of F on Syz is (2, 19, 10), pos >= 1, neg >= 9
+[PASS] IDX  B (4,4,5), U a general hyperplane of J_5: J_{2d} is a hyperplane (T(2d) = 1)
+[PASS] IDX  B (4,4,5), U a general hyperplane of J_5: inertia of Q_L on S_d is (7, 7, 7); radical = J_d (dim 7); T(d) = 14, DT(d) = 1
+[PASS] IDX  B (4,4,5), U a general hyperplane of J_5: dim U = d + 1 = 6, U inside J_d
+[PASS] IDX  B (4,4,5), U a general hyperplane of J_5: sigma = 2, dim m_1 J_{d-1} = 4, r = dim(U ∩ m_1 J_{d-1}) = 3 >= d + D2T(d) = 3, r - sigma = 1 >= DT(d) = 1
+[PASS] IDX  B (4,4,5), U a general hyperplane of J_5: adapted basis of U has d + 1 elements
+[PASS] IDX  B (4,4,5), U a general hyperplane of J_5: h_k = sum_i m_ki a_i (k < r) with binary forms m_ki in x1, x2; Mc is 3 x 2
+[PASS] IDX  B (4,4,5), U a general hyperplane of J_5: Theorem 1 for Pi = Mc^T Mc: inertia of q is (13, 13, 4); pos <= sigma n_+ = 14, neg <= sigma n_- = 14
+[PASS] IDX  B (4,4,5), U a general hyperplane of J_5: the count of rows would only give pos <= 21, neg <= 21 (r = 3 rows)
+[PASS] IDX  B (4,4,5), U a general hyperplane of J_5: U S_d = J_{2d} (rank 65 = N(2d) - 1), dim Syz = 61
+[PASS] IDX  B (4,4,5), U a general hyperplane of J_5: inertia of F on Syz (adapted frame orthonormal) is (23, 21, 17): pos >= DT n_+ = 7 and neg >= DT n_- = 7; so the second-order condition (B2) fails for L and for -L
+[PASS] IDX  B (4,4,5), U a general hyperplane of J_5: dim N = 44, dim N^perp = 40 (sum (d+1) T(d) = 84); inertia of F on N^perp is (19, 21, 42)
+[PASS] IDX  B (4,4,5), U a general hyperplane of J_5: Theorem 2: pos(F|N^perp) = 19 <= (sigma + d + 1 - r) n_+ = 35 <= (d + 1 - DT) n_+ = 35 < (d+1) n_+ = 42; neg(F|N^perp) = 21 <= 35
+[PASS] IDX  B (4,4,5), U a general hyperplane of J_5: dim N^perp = N(2d) - 1 - dim(U J_d) = 40  (dim U J_d = 25, dim J_d J_d = 25)
+[PASS] IDX  B (4,4,5), U a general hyperplane of J_5: U J_d = J_d J_d, and for every phi in N^perp, (phi_k)_{k<r} = Mc e for some e (mod J_d): beta is S-linear on m_1 J_{d-1}
+[PASS] IDX  B' (4,4,5), special hyperplane: J_{2d} is a hyperplane (T(2d) = 1)
+[PASS] IDX  B' (4,4,5), special hyperplane: inertia of Q_L on S_d is (7, 7, 7); radical = J_d (dim 7); T(d) = 14, DT(d) = 1
+[PASS] IDX  B' (4,4,5), special hyperplane: dim U = d + 1 = 6, U inside J_d
+[PASS] IDX  B' (4,4,5), special hyperplane: sigma = 2, dim m_1 J_{d-1} = 4, r = dim(U ∩ m_1 J_{d-1}) = 3 >= d + D2T(d) = 3, r - sigma = 1 >= DT(d) = 1
+[PASS] IDX  B' (4,4,5), special hyperplane: adapted basis of U has d + 1 elements
+[PASS] IDX  B' (4,4,5), special hyperplane: h_k = sum_i m_ki a_i (k < r) with binary forms m_ki in x1, x2; Mc is 3 x 2
+[PASS] IDX  B' (4,4,5), special hyperplane: Theorem 1 for Pi = Mc^T Mc: inertia of q is (12, 14, 4); pos <= sigma n_+ = 14, neg <= sigma n_- = 14
+[PASS] IDX  B' (4,4,5), special hyperplane: the count of rows would only give pos <= 21, neg <= 21 (r = 3 rows)
+[PASS] IDX  B' (4,4,5), special hyperplane: U S_d = J_{2d} (rank 65 = N(2d) - 1), dim Syz = 61
+[PASS] IDX  B' (4,4,5), special hyperplane: inertia of F on Syz (adapted frame orthonormal) is (22, 21, 18): pos >= DT n_+ = 7 and neg >= DT n_- = 7; so the second-order condition (B2) fails for L and for -L
+[PASS] IDX  B' (4,4,5), special hyperplane: dim N = 43, dim N^perp = 41 (sum (d+1) T(d) = 84); inertia of F on N^perp is (20, 21, 42)
+[PASS] IDX  B' (4,4,5), special hyperplane: Theorem 2: pos(F|N^perp) = 20 <= (sigma + d + 1 - r) n_+ = 35 <= (d + 1 - DT) n_+ = 35 < (d+1) n_+ = 42; neg(F|N^perp) = 21 <= 35
+[PASS] IDX  B' (4,4,5), special hyperplane: dim N^perp = N(2d) - 1 - dim(U J_d) = 41  (dim U J_d = 24, dim J_d J_d = 25)
+[PASS] NC  B' (4,4,5), special hyperplane: special U with U J_d != J_d J_d (24 < 25): the inclusion of N^perp in the image of Mc fails, as it must (such U are excluded at generic wall points by the extension proof, Corollary B')
+[PASS] IDX  C (5,5,5), U of codimension 2 in J_6: J_{2d} is a hyperplane (T(2d) = 1)
+[PASS] IDX  C (5,5,5), U of codimension 2 in J_6: inertia of Q_L on S_d is (10, 9, 9); radical = J_d (dim 9); T(d) = 19, DT(d) = 1
+[PASS] IDX  C (5,5,5), U of codimension 2 in J_6: dim U = d + 1 = 7, U inside J_d
+[PASS] IDX  C (5,5,5), U of codimension 2 in J_6: sigma = 3, dim m_1 J_{d-1} = 6, r = dim(U ∩ m_1 J_{d-1}) = 4 >= d + D2T(d) = 4, r - sigma = 1 >= DT(d) = 1
+[PASS] IDX  C (5,5,5), U of codimension 2 in J_6: adapted basis of U has d + 1 elements
+[PASS] IDX  C (5,5,5), U of codimension 2 in J_6: h_k = sum_i m_ki a_i (k < r) with binary forms m_ki in x1, x2; Mc is 4 x 3
+[PASS] IDX  C (5,5,5), U of codimension 2 in J_6: Theorem 1 for Pi = Mc^T Mc: inertia of q is (27, 27, 9); pos <= sigma n_+ = 30, neg <= sigma n_- = 27
+[PASS] IDX  C (5,5,5), U of codimension 2 in J_6: the count of rows would only give pos <= 40, neg <= 36 (r = 4 rows)
+[PASS] IDX  C (5,5,5), U of codimension 2 in J_6: U S_d = J_{2d} (rank 90 = N(2d) - 1), dim Syz = 106
+[PASS] IDX  C (5,5,5), U of codimension 2 in J_6: inertia of F on Syz (adapted frame orthonormal) is (42, 37, 27): pos >= DT n_+ = 10 and neg >= DT n_- = 9; so the second-order condition (B2) fails for L and for -L
+[PASS] IDX  C (5,5,5), U of codimension 2 in J_6: dim N = 79, dim N^perp = 54 (sum (d+1) T(d) = 133); inertia of F on N^perp is (28, 26, 63)
+[PASS] IDX  C (5,5,5), U of codimension 2 in J_6: Theorem 2: pos(F|N^perp) = 28 <= (sigma + d + 1 - r) n_+ = 60 <= (d + 1 - DT) n_+ = 60 < (d+1) n_+ = 70; neg(F|N^perp) = 26 <= 54
+[PASS] IDX  C (5,5,5), U of codimension 2 in J_6: dim N^perp = N(2d) - 1 - dim(U J_d) = 54  (dim U J_d = 36, dim J_d J_d = 36)
+[PASS] IDX  C (5,5,5), U of codimension 2 in J_6: U J_d = J_d J_d, and for every phi in N^perp, (phi_k)_{k<r} = Mc e for some e (mod J_d): beta is S-linear on m_1 J_{d-1}
+88 checks, 0 failed

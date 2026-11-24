@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+title: "Pythagoras Numbers of Ternary Forms"
+version: "1.0"
+message: "The author list is to be decided."
+authors:
+  - name: "To be decided (provisionally Wenqi Zhu, Jingjing Wei and Ping Nie)"
+repository-code: "https://github.com/erenup/bds-ternary-pythagoras-numbers"
+license: MIT
+type: software

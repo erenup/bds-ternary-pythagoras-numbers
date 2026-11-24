@@ -1,0 +1,12 @@
+# Review copies
+
+- `01-referee-A-main.md`: first independent report on the uniform ternary proof; verdict ACCEPT WITH MINOR CORRECTIONS; bound to manuscript hash `7f5f789bbec4242dad82e40ebaf9ab62463ec828aedfc910b051009d4bb27aba` and checker hash `57319b4930352b2826ce3680594559f88e892727be457d3070b0affb1a2c8b54`.
+- `02-referee-B-main.md`: second independent report on the same uniform proof package; verdict ACCEPT WITH MINOR CORRECTIONS; bound to manuscript hash `7f5f789bbec4242dad82e40ebaf9ab62463ec828aedfc910b051009d4bb27aba` and checker hash `57319b4930352b2826ce3680594559f88e892727be457d3070b0affb1a2c8b54`.
+- `03-delta-A-main.md`: correction audit of the second manuscript version; verdict ACCEPT WITH MINOR CORRECTIONS; bound to manuscript hash `0e5ba302671e15e538ec29eaac6c448a47388bdeb49bdb49302e2253011fd369` and checker hash `00b5726d2ae40f2141cb8c34a3dd36733b2f96414417e4646baac7c88661f416`.
+- `04-delta-B-main.md`: audit of the third version, manuscript hash `c4b8da8d6f5f411681f00824b6c33e358f9dea0e33ec59dd8c61620c2f8b2135` and checker hash `0a3f8c6ed815f73c163694c3410e132c60681ac423a7b6627bb06d7e0b1da751`, ACCEPT WITH MINOR CORRECTIONS, and of the fourth version, manuscript hash `fd4704407e3356c918127670503bab7c62ef9f69dfcfe585fcb19beccfbc9295`, ACCEPT, with the caveat that the rewritten B2 paragraph needed one independent check.
+- `05-referee-A-extension.md`: first independent report on the extension proof; verdict ACCEPT WITH MINOR CORRECTIONS; bound to extension-proof hash `416e641373d54a57af760980421fa1c068b32db052f9ffa1e81251ecc4e3b9ba` and checker hash `5d9b3aabc934cd934bdcd04a3734d2e2317a349cecc7563483a5c5c8779b0479`.
+- `06-referee-B-extension.md`: second independent report on the same extension proof; verdict ACCEPT WITH MINOR CORRECTIONS; bound to extension-proof hash `416e641373d54a57af760980421fa1c068b32db052f9ffa1e81251ecc4e3b9ba` and checker hash `5d9b3aabc934cd934bdcd04a3734d2e2317a349cecc7563483a5c5c8779b0479`.
+
+The final manuscript hash `0d022e7bf1eec5d82857d5bca54d5e050fdb125906b0b269929bed8e6391ded2` differs from the fourth version only in the second-order B2 paragraph. The final version applies the corrections of an independent check of that paragraph; that check's report is not included.
+
+The copies preserve verdicts, mathematical reasoning, corrections, tests, and historical hashes. Local paths, internal workspace labels, and process-only metadata are omitted or replaced by neutral descriptions.
