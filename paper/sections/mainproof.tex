@@ -343,18 +343,99 @@ is the required common zero.
 
 \begin{remark}\label{rem:DT-line}
 The proof of Theorem~1.1 uses Proposition~\ref{prop:DT} only through two of its consequences, which hold for every
-$0\ne L\in S_{2d}^*$:
+$d\geq1$ and every $0\ne L\in S_{2d}^*$:
 \begin{enumerate}
 \item[(a)] $DT(d)\geq0$;
 \item[(b)] if $DT(d)=0$, then the forms in $J_d$ have a common zero in $\PP^2(\C)$.
 \end{enumerate}
-These two statements also have a proof that uses neither the Buchsbaum--Eisenbud structure theorem nor the
-codimension of determinantal varieties. It restricts the forms of $J_d$ and $J_{d+1}$ to a line of $\PP^2$ and uses
-the duality between $A_i$ and $A_{2d-i}$ for $i=d-1,d,d+1$. This proof is formalized in the repository accompanying
-the paper; see Section~\ref{sec:discussion}.
+Statement (b) concerns all of $J_d$. It is weaker than the last assertion of Proposition~\ref{prop:DT}, which
+concerns the generators of degree at most $d+1$, and it suffices in the proof of Theorem~1.1, where it is applied to
+$U\subseteq J_d$. We now prove (a) and (b) without the Buchsbaum--Eisenbud structure theorem and without the
+codimension of determinantal varieties, by restricting the forms of $J_d$ and $J_{d+1}$ to a line of $\PP^2$ and
+using the duality between $A_i$ and $A_{2d-i}$ for $i=d-1,d,d+1$.
 
-\medskip\noindent
-\textbf{[ALTERNATIVE PROOF OF (a) AND (b), BY RESTRICTION TO A LINE AND GORENSTEIN DUALITY: TEXT TO BE SUPPLIED]}
+\smallskip\noindent\emph{Setting.}
+Let $K$ be $\R$ or $\C$, let $S_k^K$ be the space of forms of degree $k$ in $x_1,x_2,x_3$ with coefficients in $K$,
+extend $L$ to a $K$-linear form on $S_{2d}^K$, and put $J_k^K=\{f\in S_k^K:L(fS_{2d-k}^K)=0\}$ for $k\leq2d$. If
+$f=g+\sqrt{-1}\,h$ with $g,h\in S_k$, then $f\in J_k^\C$ if and only if $g,h\in J_k$, because $S_{2d-k}^\C$ is spanned
+by real forms and $L$ is real on them; hence $\dim_\C J_k^\C=\dim_\R J_k=N_k-T(k)$. Until $K$ is specified in the
+proofs of (a) and (b), it is either field; we write $S_k$ and $J_k$ for $S_k^K$ and $J_k^K$, and dimensions are over
+$K$. We use that $\lambda J_k\subseteq J_{k+1}$ for every linear form $\lambda$ and $k<2d$, that $N_{k+1}-N_k=k+2$, and
+the duality $T(d+1)=T(d-1)$.
+
+\smallskip\noindent\emph{Restriction to a line.}
+Let $z_\infty,z_0\in K^3$ be linearly independent, let $\ell\neq0$ be a linear form vanishing at $z_\infty$ and $z_0$,
+and let $\ell_\infty,\ell_0$ be linear forms with $\ell_\infty(z_\infty)=\ell_0(z_0)=1$ and
+$\ell_\infty(z_0)=\ell_0(z_\infty)=0$. For a form $f$ put $\rho(f)=f(tz_\infty+z_0)\in K[t]$. If $f\in S_k$, then
+$\rho(f)$ has degree at most $k$ and its coefficient of $t^k$ is $f(z_\infty)$. The map $\rho$ is multiplicative, and
+$\rho(\ell_\infty)=t$, $\rho(\ell_0)=1$, $\rho(\ell)=0$. Hence $\rho(\ell_\infty^j\ell_0^{k-j})=t^j$, so $\rho$ maps
+$S_k$ onto the space $K[t]_{\leq k}$ of polynomials of degree at most $k$; its kernel on $S_{k+1}$ contains $\ell S_k$
+and has dimension $N_{k+1}-(k+2)=N_k=\dim\ell S_k$, so it equals $\ell S_k$. Since multiplication by $\ell$ is
+injective, for every subspace $W\subseteq S_{k+1}$ we obtain
+\[
+ \dim\rho(W)+\dim(W:\ell)=\dim W,\qquad (W:\ell)=\{u\in S_k:\ell u\in W\}. \tag{2.3}\label{eq:rank-nullity-line}
+\]
+
+\smallskip\noindent\emph{The restriction identity.}
+For every line as above,
+\[
+ \dim\rho(J_{d+1})=\dim\rho(J_d)+1+DT(d). \tag{2.4}\label{eq:restriction-identity}
+\]
+Indeed, $(J_d:\ell)\subseteq S_{d-1}$ and $(J_{d+1}:\ell)\subseteq S_d$ are the left and the right kernel of the
+bilinear form $(u,g)\mapsto L(\ell ug)$ on $S_{d-1}\times S_d$, so they have the same codimension:
+$N_{d-1}-\dim(J_d:\ell)=N_d-\dim(J_{d+1}:\ell)$. Subtracting \eqref{eq:rank-nullity-line} for $W=J_d$ from
+\eqref{eq:rank-nullity-line} for $W=J_{d+1}$ gives
+$\dim\rho(J_{d+1})-\dim\rho(J_d)=\dim J_{d+1}-\dim J_d-(N_d-N_{d-1})$, and $\dim J_k=N_k-T(k)$,
+$N_d-N_{d-1}=d+1$ and $T(d+1)=T(d-1)$ turn the right-hand side into $1+T(d)-T(d-1)$. Moreover, for $f\in J_d$ we
+have $t\rho(f)=\rho(\ell_\infty f)$ and $\rho(f)=\rho(\ell_0f)$ with $\ell_\infty f,\ell_0f\in J_{d+1}$, so
+\[
+ t\rho(J_d)+\rho(J_d)\subseteq\rho(J_{d+1}). \tag{2.5}\label{eq:growth-containment}
+\]
+
+\smallskip\noindent\emph{Binary subspaces.}
+Let $F$ be a field and $V\subseteq F[t]_{\leq k}$ a subspace.
+(i) If $V\ne0$, then $\dim(tV+V)>\dim V$.
+(ii) If $F$ is algebraically closed, $0\ne V\ne F[t]_{\leq k}$ and $\dim(tV+V)\leq\dim V+1$, then either the elements
+of $V$ have a common root in $F$, or $V\subseteq F[t]_{\leq k-1}$.
+For (i): otherwise $tV\subseteq tV+V=V$, so $t^jf\in V$ for all $j$ and every $0\ne f\in V$, which is impossible
+because the degrees in $V$ are bounded. We prove (ii) by induction on $k$. For $k=0$ there is no such $V$, since
+$\dim F[t]_{\leq0}=1$. Let $k\geq1$ and $W=\{w\in V:tw\in V\}$. Then $tV\cap V=tW$, and multiplication by $t$ is
+injective, so $\dim(tV+V)=2\dim V-\dim W$ and the hypothesis gives $\dim W\geq\dim V-1$. If $W=0$, then $V=Fv$ with
+$v\ne0$; either $\deg v\leq k-1$, or $\deg v=k\geq1$ and a root of $v$ is a common root of $V$. If $W\ne0$, then
+$W\subseteq F[t]_{\leq k-1}$ because $tW\subseteq F[t]_{\leq k}$, and $tW+W\subseteq V$. By (i),
+$\dim V\geq\dim(tW+W)>\dim W\geq\dim V-1$, so $tW+W=V$ and $\dim(tW+W)=\dim W+1$. Moreover
+$W\ne F[t]_{\leq k-1}$, for otherwise $V=tW+W=F[t]_{\leq k}$. By induction, either the elements of $W$ have a common
+root $s$, and then so has every element $tw+w'$ ($w,w'\in W$) of $V$, or $W\subseteq F[t]_{\leq k-2}$, and then
+$V=tW+W\subseteq F[t]_{\leq k-1}$.
+
+\smallskip\noindent\emph{Proof of (a).}
+Take $K=\R$. Since $\dim J_{d+1}=N_{d+1}-T(d-1)\geq N_{d+1}-N_{d-1}>0$, there are $f\in J_{d+1}$ and $z_\infty\in\R^3$
+with $f(z_\infty)\neq0$; complete $z_\infty$ to a line as above. The coefficient of $t^{d+1}$ in $\rho(f)$ is
+$f(z_\infty)\ne0$, so $\rho(J_{d+1})\ne0$. If $\rho(J_d)=0$, this gives $\dim\rho(J_{d+1})\geq\dim\rho(J_d)+1$;
+otherwise the same inequality follows from \eqref{eq:growth-containment} and (i). By
+\eqref{eq:restriction-identity}, $DT(d)\geq0$.
+
+\smallskip\noindent\emph{Proof of (b).}
+Let $DT(d)=0$ and $n=T(d)=T(d-1)=T(d+1)$. Then $n\geq1$: otherwise $J_d=S_d$, and $L$ vanishes on $S_{2d}$, which is
+spanned by products of two forms of degree $d$. Take $K=\C$. Multiplication by $x_1$ and by $x_2$ maps $J_{d-1}$ into
+$J_d$ and induces linear maps $\chi_1,\chi_2:S_{d-1}/J_{d-1}\to S_d/J_d$ between spaces of the same dimension
+$n\geq1$. If $\chi_2$ is not injective, choose $u\in S_{d-1}\setminus J_{d-1}$ whose class lies in its kernel, and
+put $\ell=x_2$. Otherwise $\chi_2$ is bijective, $\chi_2^{-1}\chi_1$ has an eigenvalue $\mu\in\C$ with an
+eigenvector $u+J_{d-1}\ne0$, and we put $\ell=x_1-\mu x_2$. In both cases $\ell u\in J_d$ and $u\notin J_{d-1}$.
+Choose a basis $z_\infty,z_0$ of the kernel of $\ell$ on $\C^3$, so that $\ell=0$ is the line through $z_\infty$ and
+$z_0$, and put $V=\rho(J_d)\subseteq\C[t]_{\leq d}$. By \eqref{eq:restriction-identity} and
+\eqref{eq:growth-containment}, $\dim(tV+V)\leq\dim V+1$. Moreover $V\ne\C[t]_{\leq d}$: otherwise
+\eqref{eq:rank-nullity-line} would give $\dim(J_d:\ell)=N_d-n-(d+1)=N_{d-1}-n=\dim J_{d-1}$, and since
+$J_{d-1}\subseteq(J_d:\ell)$, the two spaces would be equal, contradicting $u\in(J_d:\ell)\setminus J_{d-1}$. If
+$V=0$, all forms in $J_d$ vanish at $z_\infty$. If $V\ne0$, (ii) applies with $k=d$: either the polynomials
+$\rho(f)$, $f\in J_d$, have a common root $s$, and then all $f\in J_d$ vanish at $sz_\infty+z_0\ne0$; or they all have
+degree at most $d-1$, and then all $f\in J_d$ vanish at $z_\infty$. Thus the forms in $J_d^\C$, and in particular
+those in $J_d$, have a common zero in $\PP^2(\C)$.
+
+\smallskip
+This proof, and not the Buchsbaum--Eisenbud argument above, is the one formalized in the repository accompanying the
+paper (the modules in \texttt{lean/PNTF/HilbertMiddle/}, with the binary-subspace lemma in \texttt{Binary.lean});
+see Section~\ref{sec:discussion}.
 \end{remark}
 
 \subsection{Proof of the main theorem}
