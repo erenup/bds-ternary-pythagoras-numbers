@@ -73,7 +73,7 @@ With elan installed, run every command of this section from inside `lean/` (from
 
 ```sh
 lake exe cache get        # prebuilt Mathlib for the pinned commit
-lake build                # builds the library PNTF (87 modules)
+lake build                # builds the library PNTF (88 modules: the root PNTF and 87 under PNTF/)
 lake env lean Audit.lean  # checks the trust base; stops with an error otherwise
 ```
 
@@ -111,7 +111,7 @@ The trust base consists of the Lean kernel and the three standard axioms `propex
 
 Kernel replay by independent checkers:
 
-- `leanchecker` replays each of the 87 modules of the project. It also replays `PNTF.MainTheorem` and `PNTF.FourfoldMain` with
+- `leanchecker` replays each of the 87 modules under `PNTF/`. It also replays `PNTF.MainTheorem` and `PNTF.FourfoldMain` with
   `--fresh`, which starts from an empty environment and so re-checks Lean core and Mathlib as well.
 - All 75,665 declarations on which the two theorems depend were exported with `leanexport` and checked by two kernels:
   - the independent kernel nanoda, which reports exactly the axioms `propext`, `Classical.choice` and `Quot.sound`;
@@ -161,7 +161,7 @@ a different argument; "used form" means that only the part used by the main theo
 | Proposition 2.3, paper's proof | `PNTF.BEData.two_mul_DT`, `card_high_lt_card_low`, `hasCommonComplexZero_low`; `PNTF.DT_nonneg_via_BE`, `PNTF.hasCommonComplexZero_via_BE` | `PNTF/BuchsbaumEisenbud.lean` 56, 386, 457, 480, 491 | proved under hypotheses | Buchsbaum–Eisenbud and Eagon–Northcott taken as hypotheses; not used |
 | Lemma 2.4 | `PNTF.BoundaryCore.boundary_functional`, `finrank_Nperp` | `PNTF/Boundary.lean` 366, 261 | proved | the dual of `J_{2d}/UJ_d` is represented by an annihilator |
 | Proposition 2.5 | `PNTF.BoundaryCore.boundary_index`, `sigPos_FW_Nperp` | `PNTF/Boundary.lean` 513, 283 | proved | — |
-| Proposition 2.6 and the lifting step of Section 2.6 | field `lift` of `PNTF.BoundaryData`; `lift_of_constant_hilbert_tangent_curves`, `exists_boundaryData_of_good_local_coordinates` | `PNTF/Boundary.lean` 551; `PNTF/TernaryBoundaryFamily.lean` 3116, 3565 | other proof | no separate statement and no open dense subset; proved on a chart with constant Hilbert function |
+| Proposition 2.6 and the lifting step of Section 2.6 | field `lift` of `PNTF.BoundaryData`; `lift_of_constant_hilbert_tangent_curves`, `exists_boundaryData_of_good_local_coordinates` | `PNTF/Boundary.lean` 554; `PNTF/TernaryBoundaryFamily.lean` 3116, 3565 | other proof | no separate statement and no open dense subset; proved on a chart with constant Hilbert function |
 | Lemma 2.7 | `PNTF.finrank_J_sub_finrank_m1J` | `PNTF/Pencil.lean` 337 | other proof | at c = (0, 0, 1); a dimension count replaces Tor and the Koszul complex |
 | Corollary 2.8 | `PNTF.finrank_m1J_self`, `PNTF.exists_pencil_generators` | `PNTF/Pencil.lean` 402, 561 | used form | no module `M_c`, no minimality of the generators |
 | Remark 2.10 | — | — | not formalized | not used |
