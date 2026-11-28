@@ -1,0 +1,93 @@
+-- Formalization of "Pythagoras Numbers of Ternary Forms".
+-- Import modules here that should be built as part of the library.
+import PNTF.Forms
+import PNTF.Signature
+import PNTF.HomogeneousProper
+import PNTF.QuadraticOpen
+import PNTF.PolyMap
+import PNTF.Semialgebraic
+import PNTF.ConstantRank
+import PNTF.ScalarDifferentiation
+import PNTF.Apolar
+import PNTF.Duality
+import PNTF.BinaryIndex
+import PNTF.Pencil
+import PNTF.Pfaffian
+import PNTF.BEData
+import PNTF.BuchsbaumEisenbud
+import PNTF.HilbertFunction
+import PNTF.IndexBound
+import PNTF.Boundary
+import PNTF.External
+import PNTF.MainTheorem
+import PNTF.Fourfold
+import PNTF.FourfoldLower
+import PNTF.FourfoldBoundary
+import PNTF.FourfoldPairing
+import PNTF.FourfoldF1
+import PNTF.FourfoldRankOne
+import PNTF.FourfoldF2
+import PNTF.FourfoldF3
+import PNTF.FourfoldSliceTools
+import PNTF.FourfoldSlices
+import PNTF.FourfoldF45
+import PNTF.FourfoldF7
+import PNTF.FourfoldF8
+import PNTF.FourfoldSumSq
+import PNTF.FourfoldZX
+import PNTF.FourfoldReduction
+import PNTF.FourfoldParam
+import PNTF.FourfoldGoodPoint
+import PNTF.SemialgebraicTS
+import PNTF.TernaryCoordinates
+import PNTF.TernaryGoodSet
+import PNTF.TernaryBoundaryFamily
+import PNTF.TernaryBoundarySelection
+import PNTF.FourfoldDimension
+import PNTF.FourfoldMain
+-- Literature (the four results from the literature, one module each)
+import PNTF.Literature.BuchsbaumEisenbud
+import PNTF.Literature.EagonNorthcott
+import PNTF.Literature.HilbertQuartic
+import PNTF.Literature.ScheidererLowerBound
+-- Real algebraic geometry: Sturm–Tarski and Tarski–Seidenberg
+import PNTF.RealAlgebraic.QE.EliminateOne
+import PNTF.RealAlgebraic.QE.ParametricSturm
+import PNTF.RealAlgebraic.QE.Projection
+import PNTF.RealAlgebraic.QE.RootCount
+import PNTF.RealAlgebraic.QE.SignDetermined
+import PNTF.RealAlgebraic.SturmTarski
+import PNTF.RealAlgebraic.TarskiSeidenberg
+-- Real algebraic geometry: local tools and the good boundary chart
+import PNTF.RealAlgebraic.ClosedProj
+import PNTF.RealAlgebraic.CompactSection
+import PNTF.RealAlgebraic.GenericSmooth
+import PNTF.RealAlgebraic.GoodChart
+import PNTF.RealAlgebraic.GraphChart
+import PNTF.RealAlgebraic.InjectiveRank
+import PNTF.RealAlgebraic.LocalSection
+import PNTF.RealAlgebraic.OneSided
+import PNTF.RealAlgebraic.RankLocus
+import PNTF.RealAlgebraic.SAOps
+import PNTF.RealAlgebraic.ZeroSets
+-- Real algebraic geometry: the classical statements
+import PNTF.RealAlgebraic.Choice
+import PNTF.RealAlgebraic.DimImage
+import PNTF.RealAlgebraic.DimUnionClosure
+import PNTF.RealAlgebraic.Dimension
+import PNTF.RealAlgebraic.FrontierDim
+import PNTF.RealAlgebraic.Sard
+import PNTF.RealAlgebraic.SmoothChart
+import PNTF.RealAlgebraic.SmoothChartProof
+-- The two consequences of Proposition 2.3 used by the main proof: elementary proof
+import PNTF.HilbertMiddle.Binary
+import PNTF.HilbertMiddle.Complexify
+import PNTF.HilbertMiddle.Field
+import PNTF.HilbertMiddle.LinAlg
+import PNTF.HilbertMiddle.Line
+import PNTF.HilbertMiddle.Main
+-- Boundary selection (good chart) and the dimension-count variants
+import PNTF.SemialgebraicDim
+import PNTF.TernaryBoundarySelectionDim
+import PNTF.TernaryGoodChart
+import PNTF.TernaryGoodSetDim
