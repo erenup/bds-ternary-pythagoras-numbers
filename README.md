@@ -44,11 +44,12 @@ beyond this theorem or the model four-fold extension.
   base, a theorem-by-theorem correspondence with the paper, and the points where the formal proof differs from the
   paper's proof are in `FORMALIZATION.md`.
 - Exact computation: the copied standard-library checkers verify the finite linear-algebra, Hilbert-function, factorization, index, and model-four-fold identities listed in `verification/README.md`.
-- Proved in the paper but not formalized as written: the Tor calculation in Lemma 2.7 (formalized by an elementary
-  dimension count instead); the Buchsbaum–Eisenbud argument for Proposition 2.3, including the identity for $2DT(d)$
-  (formalized only with the Buchsbaum–Eisenbud and Eagon–Northcott theorems as explicit hypotheses; the formal proof
-  of the main theorem uses only the two consequences (a) and (b) in Remark 2.9, with the proof given there); and
-  Remarks 2.10 and 4.4, which no theorem uses.
+- Proved in the paper but not formalized as written: several arguments are formalized by different proofs, among them
+  the Tor calculation in Lemma 2.7, the Buchsbaum–Eisenbud argument for Proposition 2.3 (formalized only with
+  Buchsbaum–Eisenbud and Eagon–Northcott as explicit hypotheses; the main theorem uses only (a) and (b) of Remark 2.9,
+  with the proof given there), the genericity arguments of Section 2.1 and Proposition 2.6, and steps F1 and F3–F8 of
+  Section 4; the complete list is in `FORMALIZATION.md`. Remarks 2.10 and 4.4, which no theorem uses, are not
+  formalized.
 
 ## Where to read
 Start with `paper/main.pdf`, or read the source in `paper/main.tex` and `paper/sections/`.
