@@ -27,7 +27,10 @@ X=\{(x,y)\in\mathbb P^2\times\mathbb P^3:x_1y_1+x_2y_2+x_3y_3=0\},
 every sum of squares of bilinear forms is a sum of at most seven squares. The paper proves the lower bound by an
 exact four-point unique-Gram argument, so the equality is proved in the paper.
 
-Formalization: proved in Lean 4 with Mathlib as `PNTF.Fourfold.model_fourfold` in `lean/PNTF/FourfoldMain.lean`.
+Formalization: proved in Lean 4 with Mathlib as `PNTF.Fourfold.model_fourfold` in `lean/PNTF/FourfoldMain.lean`. The
+formal statement is about the diagonal part of the quotient of the bigraded polynomial ring in x and y by
+`q = x₁y₁ + x₂y₂ + x₃y₃`; that this ring is the homogeneous coordinate ring of X under the Segre embedding is the
+standard identification, used as the definition and not proved in Lean.
 
 ## Discussion and open questions
 The theorem resolves the Blekherman–Dunbar–Sinn conjecture for all degrees. The paper does not claim a new result
@@ -44,7 +47,7 @@ beyond this theorem or the model four-fold extension.
 - Proved in the paper but not formalized as written: the Tor calculation in Lemma 2.7 (formalized by an elementary
   dimension count instead); the Buchsbaum–Eisenbud argument for Proposition 2.3, including the identity for $2DT(d)$
   (formalized only with the Buchsbaum–Eisenbud and Eagon–Northcott theorems as explicit hypotheses; the formal proof
-  of the main theorem uses only the two consequences in Remark 2.9, proved in Lean by a different argument); and
+  of the main theorem uses only the two consequences (a) and (b) in Remark 2.9, with the proof given there); and
   Remarks 2.10 and 4.4, which no theorem uses.
 
 ## Where to read
