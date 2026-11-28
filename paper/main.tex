@@ -110,8 +110,8 @@ where $T(i)=0$ for $i<0$. If the form induced by $Q_L$ on $A_d$ is nondegenerate
 $(n_+,n_-)$; for any real quadratic form $q$, $\Pos(q)$ and $\Neg(q)$ denote its positive and negative indices.
 
 The proof is organized as follows. Section~\ref{sec:main-proof} proves the ternary theorem. Section~\ref{sec:model}
-proves the model four-fold extension. The final section records the exact verification and the scope of the
-computer-assisted checks.
+proves the model four-fold extension. The final section records the exact verification, the formal verification, and
+the scope of the computer-assisted checks.
 
 \input{sections/mainproof}
 \input{sections/extension}
@@ -129,6 +129,39 @@ extension checker is not used in this paper. The F6 and F7 arguments are proved 
 script. These checks are evidence for the displayed finite computations;
 the written arguments, rather than numerical output, establish the theorems.
 
+Theorems~1.1 and~1.2 are formalized in the proof assistant Lean~4~\cite{Lean4}, using the Mathlib
+library~\cite{mathlib}; the source files and the instructions for checking them are in the repository accompanying
+this paper. The formal statements \texttt{PNTF.py\_eq} and \texttt{PNTF.Fourfold.model\_fourfold} assert
+$\py(3,2d)=d+1$ for every $d\geq2$ and $\py(X)=7$, with $\py$ defined as in the introduction; for the model
+four-fold, $R_1$ and $R_2$ are taken to be the parts of bidegree $(1,1)$ and $(2,2)$ of
+$\R[x_1,x_2,x_3,y_1,\ldots,y_4]/(x_1y_1+x_2y_2+x_3y_3)$. Both proofs are checked by the Lean kernel; they contain no
+unproved step, and the only axioms they use are propositional extensionality, the axiom of choice and the soundness
+of quotients. No result from the literature is an input of the formal proofs: the boundary properties (B1)--(B4),
+Hilbert's theorem on ternary quartics, the lower bound $\py(3,2d)\geq d+1$, the facts from semialgebraic geometry
+used in Sections~\ref{sec:main-proof} and~\ref{sec:model} (the Tarski--Seidenberg theorem, the dimension of unions,
+closures and images of semialgebraic sets, and the semialgebraic Sard theorem), and the exact finite computations of
+Section~\ref{sec:model} are all proved there.
+
+The formal proof of Theorem~1.1 differs from the text as follows. Proposition~\ref{prop:DT} enters only through the
+consequences (a) and (b) of Remark~\ref{rem:DT-line}, proved as indicated there. The boundary argument is carried out
+for every $d\geq2$, so that Hilbert's theorem is the case $d=2$, and the lower bound is proved with the form
+$\sum_{i=0}^dq_i^2$, where $q_i=\prod_{k\ne i}(k^2x_1-kx_2+x_3)$, by the argument of
+Proposition~\ref{prop:model-lower-bound} applied to the $\binom{d+1}2$ intersection points of the lines
+$k^2x_1-kx_2+x_3=0$, $0\leq k\leq d$. In (B1), the absence of common zeros in $\PP^2(\C)$ is deduced from
+$\ker L=\hh$ and (B3), without a genericity argument, as at the end of F1. The generic point of $M$ is chosen in a
+smooth graph chart of $M$ that avoids the closure of
+$\operatorname{im}\Phi_d\setminus\overline{\operatorname{int}(\operatorname{im}\Phi_d)}$ and over which every
+representation $p=\Phi_d(h)$ satisfies $\rank d\Phi_d(h)=N_{2d}-1$; of the results of real algebraic geometry,
+only the Tarski--Seidenberg theorem is needed to obtain such a chart, and in the proof of
+Proposition~\ref{prop:constant-rank-lift} the local constancy of $\dim(U_pJ(p)_d)$ and of the rank of $\gamma$ is not
+needed. In the formal proof of Theorem~1.2, the generic-rank and
+incidence arguments of F3--F5 are replaced by elementary linear algebra, F7 is carried out in the original
+coordinates, and the count of F6--F8 is replaced by a covering of the union of the images of
+$\operatorname{Sym}^2(V^\perp)$, $V\in V_a\cup V_b$, by finitely many images of polynomial maps in at most $46$
+variables.
+
+\textbf{[ACKNOWLEDGEMENT OF THE FORMALIZATION: TBD]}
+
 The three-variable matrix strengthening of the binary index lemma is false. This is why the proof uses a pencil of
 two linear forms at the crucial point and does not replace it by a matrix inequality in three variables (an exact
 counterexample: $L\in S_6^*$ with $\Pos(Q_L)=1$ and a $3\times2$ matrix with rows $l_jv_j^T$, where $l_j$ are
@@ -142,7 +175,7 @@ To be decided.
 The authors declare no competing interests.
 
 \paragraph{Data availability.}
-The exact verification scripts accompany this paper in its repository.
+The exact verification scripts and the Lean source files accompany this paper in its repository.
 
 \paragraph{Use of generative AI and AI-assisted technologies.}
 During the preparation of this work, the authors used AI tools (Codex and Claude Code) to generate candidate constructions and code, perform computations, draft mathematical arguments, and improve the readability of the text. After using these tools, the authors reviewed and edited the content as needed and take full responsibility for the content of the publication.
