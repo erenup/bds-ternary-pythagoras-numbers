@@ -1,40 +1,249 @@
-# Formalization plan
+# Formalization
 
-Status: not started. This repository contains no Lean code yet. This file records what a formalization of the main
-theorem would need, taken from the dependency section of the plain-text proof
-(`verification/core/proofs/MAIN_PROOF.md`, sections 0, 1 and 8).
+Theorems 1.1 and 1.2 of the paper are formalized in Lean 4 with the Mathlib library. The sources are in `lean/`.
+Both main declarations are checked by the Lean kernel, contain no `sorry`, and depend only on the three standard
+axioms `propext`, `Classical.choice` and `Quot.sound`. No result from the literature is an input of the formal proofs.
 
-## The statement
-For every integer $d\geq2$: if a real homogeneous polynomial $p$ in three variables of degree $2d$ is a sum of squares of
-forms of degree $d$, then there are forms $`h_0,\ldots,h_d`$ of degree $d$ with
+Theorem, proposition and remark numbers refer to `paper/main.pdf`. Lean paths are relative to `lean/`.
 
-```math
-p=h_0^2+\cdots+h_d^2 .
+## What is formalized
+
+Theorem 1.1 is `PNTF.py_eq` (`PNTF/MainTheorem.lean`, line 64):
+
+```lean
+theorem PNTF.py_eq (d : ℕ) (hd : 2 ≤ d) : PNTF.py d = d + 1
 ```
 
-That $d+1$ squares are sometimes needed is Scheiderer's lower bound. The statement uses only real polynomials,
-homogeneity and sums of squares.
+Theorem 1.2 is `PNTF.Fourfold.model_fourfold` (`PNTF/FourfoldMain.lean`, line 43):
 
-## Structure of the proof
-- Theorem 1 (binary index lemma), with Lemma A in Appendix A (a factorization of positive definite matrices of binary
-  forms).
-- Theorem 2 (index bound): a statement of linear algebra.
-- Proposition 3: Gorenstein ideals of socle degree $2d$; it uses the Buchsbaum–Eisenbud structure theorem.
-- Theorem 4 (main): it uses the boundary framework (B1)–(B4) of Blekherman–Dunbar–Sinn, and Lemma 3.1, Proposition B and
-  Theorem C of the companion extension proof (`verification/core/proofs/EXTENSION_PROOF.md`).
+```lean
+theorem PNTF.Fourfold.model_fourfold :
+    (∀ f ∈ PNTF.Fourfold.sosCone, PNTF.Fourfold.IsSumSqLen 7 f) ∧ PNTF.Fourfold.py = 7
+```
 
-## Inputs that a first formalization could state as hypotheses
-- The Buchsbaum–Eisenbud structure theorem for ideals of codimension three (Amer. J. Math. 99 (1977)).
-- Items (B1)–(B4) of Blekherman–Dunbar–Sinn, *Pythagoras numbers for ternary forms*, arXiv:2410.17123 (Proc. AMS 2025).
-- Scheiderer's lower bound (Math. Z. 286 (2017)). It is needed for sharpness only.
-- Hilbert's theorem for ternary quartics (the case $2d=4$).
-- Proposition B of the companion extension proof. It is proved in this repository; its semialgebraic and differential part
-  is the natural candidate for a hypothesis in a first pass.
-- Standard facts: graded Nakayama lemma, Tor via the Koszul complex, dimension of fibres and preimages, and irreducibility
-  and codimension of determinantal varieties.
+Neither theorem has a hypothesis other than `2 ≤ d`, and neither takes a typeclass argument. Their statements involve
+only Mathlib and the definitions below; reading these definitions and the two statements suffices to see that the
+formal theorems say what Theorems 1.1 and 1.2 say.
 
-## Suggested stages
-1. Definitions, the statement, and the finite identities checked in `verification/`.
-2. Theorems 1 and 2 and Proposition 3, with the Buchsbaum–Eisenbud theorem as a hypothesis.
-3. Theorem 4, conditional on the inputs listed above.
-4. Removal of hypotheses one at a time, for example the Buchsbaum–Eisenbud theorem.
+Ternary forms (`PNTF/Forms.lean`):
+
+| Lean | Line | Meaning |
+|---|---|---|
+| `PNTF.S` | 23 | `MvPolynomial (Fin 3) ℝ`, the polynomial ring ℝ[x₁, x₂, x₃] |
+| `PNTF.Sk k` | 26 | the real forms of degree k, zero included (Mathlib's `homogeneousSubmodule`) |
+| `PNTF.IsSumSqLen d r f` | 56 | f = h₁² + ⋯ + hᵣ² for some h₁, …, hᵣ in `Sk d` |
+| `PNTF.sosCone d` | 74 | the f with `IsSumSqLen d r f` for some r, that is, the cone `Σ_{2d}` |
+| `PNTF.py d` | 78 | the infimum in ℕ of the r such that every element of `sosCone d` satisfies `IsSumSqLen d r` |
+
+The infimum of the empty subset of ℕ is 0, so `py` alone could be degenerate. It is not used that way: `py_eq` is
+proved through `PNTF.py_eq_succ` (line 82), which derives `py d = n + 1` from an upper bound (every element of
+`sosCone d` is a sum of n + 1 squares, so the set is nonempty) and from one element of `sosCone d` that is not a sum
+of n squares. `py d` is therefore the least such r, as in the paper.
+
+The model four-fold (`PNTF/Fourfold.lean`):
+
+| Lean | Line | Meaning |
+|---|---|---|
+| `PNTF.Fourfold.T` | 52 | `MvPolynomial (Fin 3 ⊕ Fin 4) ℝ`, with x₁, x₂, x₃ (`Sum.inl`) and y₁, …, y₄ (`Sum.inr`) |
+| `bideg`, `Bihom a b` | 55, 58 | the bigrading, and the forms of bidegree (a, b) |
+| `q` | 72 | x₁y₁ + x₂y₂ + x₃y₃ |
+| `R1`, `R2` | 86, 89 | `Bihom 1 1` modulo ℝq, and `Bihom 2 2` modulo q · `Bihom 1 1` |
+| `mul` | 110 | the multiplication R₁ × R₁ → R₂ induced by T |
+| `IsSumSqLen r f`, `sosCone`, `py` | 128, 132, 136 | as for ternary forms, with R₁, R₂ and `mul` |
+
+Here R is taken to be the diagonal part of T/(q). This is the homogeneous coordinate ring of X under the Segre
+embedding, because the bihomogeneous ideal of X is generated by the irreducible form q; the formalization uses this
+description as the definition. The dimensions 11 and 48 stated in Section 4 are proved (`finrank_R1`, `finrank_R2`,
+lines 222 and 231). The invariant py is formalized only for this X; the paper uses no other case. The upper bound of
+Theorem 1.2 is also stated on its own (`PNTF.Fourfold.isSumSqLen_seven`), and `py = 7` is proved through
+`PNTF.Fourfold.py_eq_succ` (line 150) as above.
+
+## Toolchain
+
+- Lean `leanprover/lean4:v4.37.0-rc1`, read from `lean/lean-toolchain`.
+- Mathlib commit `5d3d31c50c7b58ed18150f0b58034c12cf3c6afa` (24 November 2026), pinned in `lean/lake-manifest.json`
+  together with its dependencies (batteries, aesop, Qq, proofwidgets, importGraph, LeanSearchClient, plausible, Cli).
+- Do not run `lake update`; it would move Mathlib away from the pinned commit.
+
+## Build and audit
+
+With elan installed, run every command of this section from inside `lean/` (from the repository root,
+`cd lean` first):
+
+```sh
+lake exe cache get        # prebuilt Mathlib for the pinned commit
+lake build                # builds the library PNTF (87 modules)
+lake env lean Audit.lean  # checks the trust base; stops with an error otherwise
+```
+
+The sources are about 1.3 MB; a built tree is about 9 GB, almost all of it Mathlib. `lean/SHA256SUMS`
+records the SHA-256 hash of every source file under `lean/`.
+
+`Audit.lean` is not part of the library. It must print only lines beginning with `OK:`, among them
+
+```text
+OK: no declaration of the project uses sorry, and the project declares no axiom
+OK: PNTF.py_eq is proved; axioms: [propext, Classical.choice, Quot.sound]
+OK: PNTF.Fourfold.model_fourfold is proved; axioms: [propext, Classical.choice, Quot.sound]
+```
+
+It checks that no declaration of a module `PNTF…` (private ones included) uses `sorryAx` or is an axiom, and that
+the two main theorems and the main intermediate results (the upper bound, Hilbert's theorem, the lower bound, the two
+consequences of Proposition 2.3, the boundary data, Sturm–Tarski, Tarski–Seidenberg, the dimension theorems,
+semialgebraic Sard) depend on no axiom other than `propext`, `Classical.choice` and `Quot.sound`.
+
+An independent cross-check uses only Lean's own command: a file containing
+
+```lean
+import PNTF
+#print axioms PNTF.py_eq
+#print axioms PNTF.Fourfold.model_fourfold
+```
+
+run with `lake env lean` from inside `lean/` must report exactly the axioms `propext`, `Classical.choice` and
+`Quot.sound` for both.
+
+## Trust base
+
+The trust base consists of the Lean kernel and the three standard axioms `propext`,
+`Classical.choice` and `Quot.sound`. The sources contain no `sorry`, and the project declares no axiom.
+
+Kernel replay by independent checkers: [PENDING]
+
+To accept the two theorems one has to trust:
+
+- the Lean 4 kernel and the axioms `propext`, `Classical.choice`, `Quot.sound`;
+- the Mathlib definitions that occur in the two statements: multivariate polynomials, homogeneous and weighted
+  homogeneous submodules, quotient modules, and `sInf` on ℕ;
+- the project definitions listed under "What is formalized".
+
+Every other definition of the project, including those of semialgebraic sets and their dimension, occurs only inside
+proofs. An error in such a definition could make a proof fail; it cannot make a false statement provable.
+
+The sources contain:
+
+- no `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `extern`, `unsafe`, `opaque` or `@[csimp]`, no
+  notation, and no command elaborator in the library (`Audit.lean` defines its four audit commands);
+- two `set_option` lines, both for linters (`linter.unusedVariables`, `linter.style.haveILetI`); no heartbeat or
+  recursion limit is changed;
+- `decide` in 12 small goals, evaluated by the kernel;
+- one tactic macro (`sd_tac` in `PNTF/FourfoldSumSq.lean`, a fixed `simp only` call followed by `ring`);
+- five instances, all of them finiteness facts (`Module.Finite`, `FiniteDimensional`), and one local instance
+  (`MvPolynomial.gradedAlgebra`) inside a single proof in `PNTF/Pencil.lean`.
+
+The only results from the literature that are stated without proof, the Buchsbaum–Eisenbud structure theorem and the
+Eagon–Northcott bound for maximal minors, are definitions of propositions (`PNTF.BuchsbaumEisenbudStatement`,
+`PNTF.EagonNorthcottStatement`). They are explicit hypotheses of the two theorems of `PNTF/BuchsbaumEisenbud.lean`,
+which neither main theorem imports.
+
+## Correspondence with the paper
+
+"Proved" means that the paper's statement is proved by the paper's argument; "other proof" means that it is proved by
+a different argument; "used form" means that only the part used by the main theorems is proved.
+
+| Paper | Lean declaration | File, line | Status | Difference |
+|---|---|---|---|---|
+| Theorem 1.1 | `PNTF.py_eq`; upper bound `PNTF.sos_le_succ` | `PNTF/MainTheorem.lean` 64, 57 | proved | boundary argument for every d ≥ 2 |
+| Theorem 1.2 | `PNTF.Fourfold.model_fourfold` | `PNTF/FourfoldMain.lean` 43 | proved | — |
+| Theorem 2.1 | `PNTF.binary_index_lemma` | `PNTF/BinaryIndex.lean` 1197 | proved | the quotient form after its proof is not needed |
+| Theorem 2.2 | `PNTF.index_bound`; case c = (0, 0, 1): `PNTF.index_bound_pt001` | `PNTF/IndexBound.lean` 675, 404 | proved | bound stated for `F_W` on any subspace of liftable tuples (equivalent); the main proof uses the case c = (0, 0, 1) |
+| Proposition 2.3 | `PNTF.DT_nonneg`, `PNTF.hasCommonComplexZero_of_DT_eq_zero` | `PNTF/HilbertFunction.lean` 32, 37 | used form, other proof | only consequences (a) and (b) of Remark 2.9, by restriction to a line (`PNTF/HilbertMiddle/`) |
+| Proposition 2.3, paper's proof | `PNTF.BEData.two_mul_DT`, `card_high_lt_card_low`, `hasCommonComplexZero_low`; `PNTF.DT_nonneg_via_BE`, `PNTF.hasCommonComplexZero_via_BE` | `PNTF/BuchsbaumEisenbud.lean` 56, 386, 457, 480, 491 | proved under hypotheses | Buchsbaum–Eisenbud and Eagon–Northcott taken as hypotheses; not used |
+| Lemma 2.4 | `PNTF.BoundaryCore.boundary_functional`, `finrank_Nperp` | `PNTF/Boundary.lean` 366, 261 | proved | the dual of `J_{2d}/UJ_d` is represented by an annihilator |
+| Proposition 2.5 | `PNTF.BoundaryCore.boundary_index`, `sigPos_FW_Nperp` | `PNTF/Boundary.lean` 513, 283 | proved | — |
+| Proposition 2.6 and the lifting step of Section 2.6 | field `lift` of `PNTF.BoundaryData`; `lift_of_constant_hilbert_tangent_curves`, `exists_boundaryData_of_good_local_coordinates` | `PNTF/Boundary.lean` 551; `PNTF/TernaryBoundaryFamily.lean` 3116, 3565 | other proof | no separate statement and no open dense subset; proved on a chart with constant Hilbert function |
+| Lemma 2.7 | `PNTF.finrank_J_sub_finrank_m1J` | `PNTF/Pencil.lean` 337 | other proof | at c = (0, 0, 1); a dimension count replaces Tor and the Koszul complex |
+| Corollary 2.8 | `PNTF.finrank_m1J_self`, `PNTF.exists_pencil_generators` | `PNTF/Pencil.lean` 402, 561 | used form | no module `M_c`, no minimality of the generators |
+| Remark 2.10 | — | — | not formalized | not used |
+| Lemma 3.1 | `PNTF.graded_binary_factorization` | `PNTF/BinaryIndex.lean` 759 | proved | base case by a matrix square root instead of Cholesky |
+| Section 2.1: M is nonempty, of dimension N − 1; a generic point | `PNTF.Semialgebraic.exists_good_chart`, `PNTF.exists_boundaryData` | `PNTF/RealAlgebraic/GoodChart.lean` 102; `PNTF/TernaryGoodChart.lean` 187 | other proof | smooth chart from Tarski–Seidenberg; interior points of the image from an explicit tuple (`exists_tuple_surjective`, `PNTF/TernaryGoodSet.lean` 119) |
+| (B1), cited from [BDS] | fields `h_mem`, `ker_eq`, `noCommonZero` of `PNTF.BoundaryCore`; `exists_boundaryCore_of_good_chart`, `noCommonZero_of_kernel_and_square_signs` | `PNTF/Boundary.lean` 199; `PNTF/TernaryBoundaryFamily.lean` 2045, 1978 | proved, not cited | no common zero: from the kernel identity and (B3), no genericity |
+| (B2), cited from [BDS] | field `syz_nonpos`; `syz_nonpos_and_eq_of_distance_line_minima` | `PNTF/TernaryBoundaryFamily.lean` 316 | proved, not cited | local distance minimization, as sketched in Section 2.1 |
+| (B3), cited from [BDS] | fields `one_le_sigPos`, `one_le_sigNeg`; `one_le_indices_of_interior` | `PNTF/TernaryBoundaryFamily.lean` 1798 | proved, not cited | — |
+| (B4), cited from [BDS] | field `linIndep`; `linearIndependent_of_syz_nonpos_of_one_le_sigPos` | `PNTF/TernaryBoundaryFamily.lean` 1628 | proved, not cited | from (B2) and n₊ ≥ 1 |
+| Section 2.6 | `PNTF.BoundaryData.DT_nonpos`, `PNTF.BoundaryData.elim` | `PNTF/MainTheorem.lean` 37, 47 | proved | — |
+| Hilbert's theorem, cited | `PNTF.hilbert_ternary_quartic` | `PNTF/Literature/HilbertQuartic.lean` 17 | proved, not cited | the case d = 2 of the main argument |
+| Scheiderer's lower bound, cited | `PNTF.scheiderer_lower_bound` | `PNTF/Literature/ScheidererLowerBound.lean` 435 | other proof | explicit witness, see below |
+| Buchsbaum–Eisenbud theorem, cited | `PNTF.BuchsbaumEisenbudStatement` (a proposition) | `PNTF/Literature/BuchsbaumEisenbud.lean` 25 | not formalized | hypothesis of the unused route only |
+| Determinantal codimension in Proposition 2.3 | `PNTF.EagonNorthcottStatement` (a proposition) | `PNTF/Literature/EagonNorthcott.lean` 26 | not formalized | hypothesis of the unused route only |
+| Theorem 4.1 (Theorem F) | `PNTF.Fourfold.isSumSqLen_seven` | `PNTF/FourfoldMain.lean` 31 | proved | — |
+| Corollary 4.2 | `PNTF.Fourfold.py_eq_seven` | `PNTF/FourfoldMain.lean` 38 | proved | — |
+| Proposition 4.3 | `PNTF.Fourfold.exists_not_isSumSqLen_six`; `sym2_injective` | `PNTF/FourfoldLower.lean` 460, 236 | proved | injectivity of `Sym² W → R₂` by evaluation at 28 rational points of X, in Lean |
+| Section 4.1 | `PNTF.exists_boundary_point`, `nonempty_boundaryDataX_of_point`, `PNTF.exists_boundaryDataX` | `PNTF/FourfoldDimension.lean` 129; `PNTF/FourfoldReduction.lean` 267; `PNTF/FourfoldMain.lean` 21 | other proof | r₀ = 7; the seven-tuple with surjective differential is `exists_surjective_differential` (`PNTF/FourfoldSumSq.lean` 696) |
+| F1 | `exists_neg_and_pos`, `linearIndependent_h`, `ker_eq_span_Kker`, `finrank_V_add_le`, `no_rank_one`; sign on syzygies `syz_sign_of_not_mem_interior` | `PNTF/FourfoldF1.lean` 45, 78, 104, 118; `PNTF/FourfoldRankOne.lean` 149; `PNTF/FourfoldReduction.lean` 224 | other proof | sign by local surjectivity of quadratic maps; independence without rotation |
+| F2 | `false_of_W_injective`, `false_of_Y_injective` | `PNTF/FourfoldF2.lean` 605, 612 | proved, stronger | injectivity of a slice suffices |
+| F3 | `finrank_V_ne_two` | `PNTF/FourfoldF3.lean` 118 | other proof | elementary second case |
+| F4 | `finrank_V_ne_three` | `PNTF/FourfoldF45.lean` 70 | other proof | elementary linear algebra (`PNTF/FourfoldSlices.lean`) |
+| F5 | `exists_common_kernel` | `PNTF/FourfoldF45.lean` 77 | other proof | elementary linear algebra |
+| F6 | `zx_subset`, `paramS`, `card_freeS` | `PNTF/FourfoldZX.lean` 853; `PNTF/FourfoldParam.lean` 60, 120 | other proof | charts with 2 + 16 + 28 = 46 parameters |
+| F7 | `generalPos_of_kernel` | `PNTF/FourfoldF7.lean` 823 | other proof | original coordinates; the count for `V_a` by charts with 43 parameters |
+| F8 | `PNTF.Fourfold.BoundaryDataX.elim`; `dsa_zxBad`, `dsa_dim_sardBad` | `PNTF/FourfoldF8.lean` 48; `PNTF/FourfoldDimension.lean` 50, 85 | other proof | the dimension count is done when the boundary point is chosen |
+| Remark 4.4 | — | — | not formalized | not used |
+
+## Differences from the paper's proof
+
+1. Proposition 2.3. Only consequences (a) and (b) of Remark 2.9 are proved: `DT(d) ≥ 0`, and, if `DT(d) = 0`, the
+   forms of `J_d` have a common zero in the complex projective plane. The proof restricts `J_d` and `J_{d+1}` to a
+   line and uses the duality between `A_i` and `A_{2d-i}` for i = d − 1, d, d + 1 (`PNTF/HilbertMiddle/`: a lemma on
+   spaces of binary forms, then two statements over an infinite and an algebraically closed field, then
+   complexification). The identity for `2DT(d)` and the common zero of the generators of degree at most d + 1 are
+   proved only from the two literature statements, by the paper's argument (`PNTF/BuchsbaumEisenbud.lean`).
+2. Hilbert's theorem on ternary quartics is not an input. The boundary argument is carried out for every d ≥ 2, and
+   the case d = 2 gives `py(3, 4) ≤ 3`.
+3. Scheiderer's lower bound is replaced by an explicit witness. Let `qᵢ` be the product of the linear forms
+   k²x₁ − kx₂ + x₃ for k ≠ i, 0 ≤ k ≤ d. The forms of degree d vanishing at the d(d + 1)/2 intersection points of these
+   lines are the span of the `qᵢ`, and the products `qᵢqₖ` are independent, so the sum of the squares `qᵢ²` is not a
+   sum of d squares (the argument of Proposition 4.3).
+4. (B1)–(B4) are proved, not cited. The absence of common complex zeros follows from `ker L = ⟨h⟩_{2d}` and (B3): a
+   common zero z makes evaluation at z a multiple of L, and then L(g²)L(h²) = L(gh)² for all g, h, which contradicts
+   (B3). This holds at every boundary point with these properties, so no genericity argument is needed. (B4) follows
+   from the sign part of (B2) and n₊ ≥ 1. (B2) is proved by local minimization of the distance to the image of
+   `Φ_d`, as sketched in Section 2.1.
+5. The generic point of M. Instead of semialgebraic dimension theory, semialgebraic choice and Nash functions, the
+   proof uses a smooth graph chart of M (`PNTF.Semialgebraic.exists_good_chart`) that avoids the closure of the part of
+   the image of `Φ_d` outside the closure of its interior, with a smooth family of representations, such that every
+   representation of every point of the chart has differential of rank `N_{2d} − 1`. Of the results of real algebraic
+   geometry, only the Tarski–Seidenberg theorem is used. The interior points of the image come from an explicit tuple
+   of monomials.
+6. Proposition 2.6 is not stated separately. The lift is proved on a sub-chart on which the Hilbert function is
+   constant, by the rank count of its proof at a single point; the local constancy of `dim(U_p J(p)_d)` and of the rank
+   of γ, and Nash regularity, are not needed (C¹ suffices).
+7. Lemma 2.7 is proved at c = (0, 0, 1) by a dimension count (`x₁J_{m+1} ∩ x₂J_{m+1} = x₁x₂J_m` under the hypothesis
+   of the lemma) instead of Tor and the Koszul complex. Corollary 2.8 is proved without the module `M_c` and without
+   minimality of the generators; Theorem 2.2 uses only their number.
+8. Theorem 2.2 is proved first for c = (0, 0, 1) and then for every real point by a linear change of coordinates; the
+   main proof uses the first case. In its proof, Theorem 2.1 is applied on `⊕ S_{d−k_i}` after choosing linear lifts,
+   so the quotient form of Theorem 2.1 is not needed.
+9. The model four-fold:
+   - R is defined as the diagonal part of T/(q) (see above);
+   - in Section 4.1, r₀ = 7 is used directly instead of the largest r₀ with `S_{r₀} ≠ Σ_X`, so the case r₀ ≥ 8 of F8
+     does not arise; `Σ_X = S_48` by Carathéodory's theorem;
+   - the sign condition of F1 is proved by local surjectivity of quadratic maps (a blow-up followed by a local
+     surjectivity theorem) instead of two branches and the intermediate value theorem, and the independence of the
+     `h_k` without a rotation;
+   - F2 is proved under injectivity of the slice alone; F3 (second case), F4 and F5 are proved by elementary linear
+     algebra instead of generic ranks of rational maps, incidence dimensions and the constancy of morphisms from the
+     projective 3-space to the projective plane;
+   - F7 is proved in the original coordinates, without the change y₄ ↦ y₄ + w · y′ and the normalization by
+     `P_{m,3}^{1/2}`, using the identity det P · (u × v)ᵀ P (u × v) = (uᵀAu)(vᵀAv) − (uᵀAv)² with A = adj P;
+   - F6–F8: the union over V in `V_a ∪ V_b` of the images of `Sym²(V^⊥)` is covered by finitely many images of
+     polynomial maps in at most 46, 43 and 43 variables; that the chosen boundary point avoids this union is part of
+     the data `BoundaryDataX`, and is obtained when the point is chosen, by comparing dimensions (images of polynomial
+     maps, finite unions, and semialgebraic Sard);
+   - the exact computations of Section 4 (the dimensions of R₁ and R₂, the seven-tuple with surjective differential,
+     `dim W = 7` and the injectivity of `Sym² W → R₂`) are proved in Lean by explicit certificates.
+
+## Modules not used by the main theorems
+
+All modules are built by `lake build` and covered by the project-wide audit. These are not imported by either main
+theorem:
+
+- `PNTF/BuchsbaumEisenbud.lean`, `PNTF/BEData.lean`, `PNTF/Pfaffian.lean`, `PNTF/Literature/BuchsbaumEisenbud.lean`,
+  `PNTF/Literature/EagonNorthcott.lean`: the paper's proof of Proposition 2.3, with the two literature statements as
+  hypotheses;
+- `PNTF/TernaryGoodSetDim.lean`, `PNTF/TernaryBoundarySelectionDim.lean`, `PNTF/RealAlgebraic/Choice.lean`,
+  `PNTF/RealAlgebraic/SmoothChart.lean`, `PNTF/RealAlgebraic/SmoothChartProof.lean`: a second construction of the
+  boundary data, by dimension theory, semialgebraic choice and smooth charts (`PNTF.exists_boundaryData_of_dimension_count`);
+- `PNTF/ConstantRank.lean`, `PNTF/ScalarDifferentiation.lean`: auxiliary results;
+- `PNTF/Literature/HilbertQuartic.lean` (a corollary of Theorem 1.1) and `PNTF/External.lean` (an index without
+  declarations).
