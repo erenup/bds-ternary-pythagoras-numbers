@@ -14,6 +14,8 @@ For every integer $d\geq2$,
 Thus every real ternary form of degree $2d$ that is a sum of squares of forms of degree $d$ is a sum of $d+1$
 such squares, and $d+1$ is sharp.
 
+Formalization: proved in Lean 4 with Mathlib as `PNTF.py_eq` in `lean/PNTF/MainTheorem.lean`; see `FORMALIZATION.md`.
+
 ## Model four-fold
 For the model four-fold
 
@@ -25,15 +27,25 @@ X=\{(x,y)\in\mathbb P^2\times\mathbb P^3:x_1y_1+x_2y_2+x_3y_3=0\},
 every sum of squares of bilinear forms is a sum of at most seven squares. The paper proves the lower bound by an
 exact four-point unique-Gram argument, so the equality is proved in the paper.
 
+Formalization: proved in Lean 4 with Mathlib as `PNTF.Fourfold.model_fourfold` in `lean/PNTF/FourfoldMain.lean`.
+
 ## Discussion and open questions
 The theorem resolves the Blekherman–Dunbar–Sinn conjecture for all degrees. The paper does not claim a new result
 beyond this theorem or the model four-fold extension.
 
 ## Evidence status
+- Formal proof: Theorems 1.1 and 1.2 are formalized in Lean 4 with Mathlib (`lean/`); see `FORMALIZATION.md`. The
+  Lean kernel accepts `PNTF.py_eq` and `PNTF.Fourfold.model_fourfold`; they depend only on the axioms `propext`,
+  `Classical.choice` and `Quot.sound`, the project contains no `sorry` and declares no axiom, and `lean/Audit.lean`
+  checks this. No result from the literature is an input of the formal proofs. The build and audit commands, the trust
+  base, a theorem-by-theorem correspondence with the paper, and the points where the formal proof differs from the
+  paper's proof are in `FORMALIZATION.md`.
 - Exact computation: the copied standard-library checkers verify the finite linear-algebra, Hilbert-function, factorization, index, and model-four-fold identities listed in `verification/README.md`.
-- Proved in the paper only: the boundary argument, the Tor calculation, the Buchsbaum–Eisenbud contradiction, the
-  four-point lower bound, and the geometric dimension argument.
-- Open: no Lean formalization is included; no Lean evidence is claimed. A plan for a formalization is in `FORMALIZATION.md`.
+- Proved in the paper but not formalized as written: the Tor calculation in Lemma 2.7 (formalized by an elementary
+  dimension count instead); the Buchsbaum–Eisenbud argument for Proposition 2.3, including the identity for $2DT(d)$
+  (formalized only with the Buchsbaum–Eisenbud and Eagon–Northcott theorems as explicit hypotheses; the formal proof
+  of the main theorem uses only the two consequences in Remark 2.9, proved in Lean by a different argument); and
+  Remarks 2.10 and 4.4, which no theorem uses.
 
 ## Where to read
 Start with `paper/main.pdf`, or read the source in `paper/main.tex` and `paper/sections/`.
@@ -43,7 +55,7 @@ Run `python3 -I verification/run.py` and `python3 -I -O verification/run.py`. Bo
 checker and end with `RESULT: PASS`; the checked item list is in `VERIFICATION.md`.
 
 ## Layout
-The paper is in `paper/`. The formalization plan is in `FORMALIZATION.md`. Exact proofs, checkers, recorded outputs, and public review copies are in `verification/`. The Markdown math checker is in `tools/`.
+The paper is in `paper/`. The Lean 4 formalization is in `lean/` and is described in `FORMALIZATION.md`. Exact proofs, checkers, recorded outputs, and public review copies are in `verification/`. The Markdown math checker is in `tools/`.
 
 ## License and citation
 Files outside `paper/` are MIT licensed. The manuscript and its source are CC BY-SA 4.0. Citation metadata is in `CITATION.cff`.
