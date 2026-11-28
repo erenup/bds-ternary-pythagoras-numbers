@@ -119,7 +119,9 @@ def ZX : Set R2 :=
 
 /-! ### Boundary data -/
 
-/-- The data at a generic boundary point (§4.1), assuming `S₇ ≠ Σ_X`: an `r₀ ≥ 7`, a representation
+/-- The data at a generic boundary point (§4.1), assuming `S₇ ≠ Σ_X`: an index `r₀` with `7 ≤ r₀` (the
+paper takes the largest `r₀` with `S_{r₀} ≠ Σ_X`; the structure stores only `7 ≤ r₀`, which is all that
+F8 uses, and the good boundary point `PNTF.exists_boundary_point` has `r₀ = 7`), a representation
 `P = ∑_k h_k²` whose differential has rank `47`, and `Λ ≠ 0` with `ker Λ = U R₁`,
 `U = ⟨h_1, …, h_{r₀}⟩`. See the formalization note in the module docstring. -/
 structure BoundaryDataX where
