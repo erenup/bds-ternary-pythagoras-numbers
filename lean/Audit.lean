@@ -13,9 +13,10 @@ It checks that
    checked for the upper bound `PNTF.sos_le_succ`, Hilbert's theorem on ternary quartics, the lower
    bound, the Sturm–Tarski theorem, the projection theorem (Tarski–Seidenberg) and the dimension
    formulas for unions and closures;
-2. `PNTF.Fourfold.model_fourfold` (Theorem 1.2) is fully proved in the same sense, and so are the
-   two textbook theorems of semialgebraic geometry it uses: semialgebraic maps do not increase
-   dimension, and semialgebraic Sard;
+2. `PNTF.Fourfold.model_fourfold` (Theorem 1.2) is fully proved in the same sense, and so are two of
+   the textbook theorems of semialgebraic geometry it uses: semialgebraic maps do not increase
+   dimension, and semialgebraic Sard (it also uses the projection theorem and the dimension of
+   unions, which are checked under 1);
 3. the other textbook theorems of semialgebraic geometry (`dim (closure S \ S) < dim S`,
    semialgebraic choice, smooth charts) are fully proved, and so is the paper's route to
    Proposition 2.3 under its two hypotheses from the literature;

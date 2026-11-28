@@ -27,7 +27,7 @@ Four results from the literature, each in its own module (`PNTF/Literature/`):
 |---|---|---|
 | `hilbert_ternary_quartic` | `py(3, 4) ≤ 3` (Hilbert 1888) | proved: the case `d = 2` of the main argument (`HilbertQuartic.lean`, downstream of `MainTheorem`, not imported here) |
 | `scheiderer_lower_bound` | `py(3, 2d) ≥ d + 1` (Scheiderer [3]) | proved: a line-arrangement witness (`ScheidererLowerBound.lean`) |
-| `BuchsbaumEisenbudStatement` | Buchsbaum–Eisenbud structure theorem [2] | not formalized: a proposition, taken as a hypothesis by `DT_nonneg_via_BE`, `hasCommonComplexZero_via_BE` (`BuchsbaumEisenbud.lean`); the main theorems prove Proposition 2.3 elementarily (`PNTF/HilbertMiddle/`) |
+| `BuchsbaumEisenbudStatement` | Buchsbaum–Eisenbud structure theorem [2] | not formalized: a proposition, taken as a hypothesis by `DT_nonneg_via_BE`, `hasCommonComplexZero_via_BE` (`BuchsbaumEisenbud.lean`); the main theorems use only the two consequences of Proposition 2.3 proved elementarily in `PNTF/HilbertMiddle/` (Remark 2.9 of the paper) |
 | `EagonNorthcottStatement` | common zero of maximal minors (Eagon–Northcott) | not formalized: a proposition, taken as a hypothesis by `hasCommonComplexZero_via_BE` (`EagonNorthcott.lean`); not used by the main theorems |
 
 Eight textbook theorems of semialgebraic geometry (namespace `PNTF.Semialgebraic`), grouped by
@@ -36,7 +36,7 @@ topic in `PNTF/RealAlgebraic/`:
 | Lean name | Content | Status |
 |---|---|---|
 | `isSemialgebraic_image_fst` | Tarski–Seidenberg [BCR, Thm. 2.2.1] | proved from Sturm–Tarski (`TarskiSeidenberg.lean`, `QE/`, `SturmTarski.lean`) |
-| `dim_union`, `dim_closure` | dimension of unions and closures [BCR, §2.8] | proved (`Dimension.lean`, `DimUnionClosure.lean`) |
+| `dim_union`, `dim_closure` | dimension of unions and closures [BCR, §2.8] | proved (`Dimension.lean`, `DimUnionClosure.lean`); `dim_union` is used by Theorem 1.2 |
 | `dim_image_le` | semialgebraic maps do not increase dimension [BCR, Thm. 2.8.8] | proved with smooth local sections and the inverse function theorem (`Dimension.lean`, `DimImage.lean`, `LocalSection.lean`, `InjectiveRank.lean`); used by Theorem 1.2 |
 | `dim_closure_diff_lt` | `dim (closure S \ S) < dim S` [BCR, §2.8] | proved by straightening a smooth section and Baire (`Dimension.lean`, `FrontierDim.lean`); not used by the main theorems |
 | `dim_image_finrank_range_le` | semialgebraic Sard [BCR, Thm. 9.6.2] | proved with smooth local sections (`Sard.lean`, `LocalSection.lean`, `RankLocus.lean`); used by Theorem 1.2 |

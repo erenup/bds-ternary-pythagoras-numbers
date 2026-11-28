@@ -8,8 +8,9 @@ correspondence with the paper.
   every `d ≥ 2`. Fully proved: it depends on no `sorry` and on no axiom other than `propext`,
   `Classical.choice`, `Quot.sound`.
 - **Theorem 1.2** (`PNTF.Fourfold.model_fourfold`): fully proved, with the same trust base. The
-  two textbook theorems of semialgebraic geometry it uses (semialgebraic maps do not increase
-  dimension, semialgebraic Sard) are proved in `PNTF/RealAlgebraic/`.
+  textbook theorems of semialgebraic geometry it uses, among them the projection theorem, the
+  dimension of unions, the fact that semialgebraic maps do not increase dimension, and
+  semialgebraic Sard, are proved in `PNTF/RealAlgebraic/`.
 - All eight textbook theorems of semialgebraic geometry are proved (Tarski–Seidenberg, dimension
   of unions, closures, images and of `closure S \ S`, Sard, choice, smooth charts).
 - The library contains no `sorry` and no axiom. The Buchsbaum–Eisenbud structure theorem and the
@@ -20,7 +21,7 @@ correspondence with the paper.
 
 ## Building from the sources
 
-The sources are about 1.4 MB; a built tree is about 9 GB, almost all of it Mathlib and compiled
+The sources are about 1.3 MB; a built tree is about 9 GB, almost all of it Mathlib and compiled
 `.olean` files, which are regenerated. With [elan](https://github.com/leanprover/elan) installed
 (it reads the toolchain from `lean-toolchain`):
 
