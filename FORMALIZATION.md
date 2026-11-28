@@ -108,7 +108,16 @@ run with `lake env lean` from inside `lean/` must report exactly the axioms `pro
 The trust base consists of the Lean kernel and the three standard axioms `propext`,
 `Classical.choice` and `Quot.sound`. The sources contain no `sorry`, and the project declares no axiom.
 
-Kernel replay by independent checkers: [PENDING]
+Kernel replay by independent checkers:
+
+- `leanchecker` replays each of the 87 modules of the project. It also replays `PNTF.MainTheorem` and `PNTF.FourfoldMain` with
+  `--fresh`, which starts from an empty environment and so re-checks Lean core and Mathlib as well.
+- All 75,665 declarations on which the two theorems depend were exported with `leanexport` and checked by two kernels:
+  - the independent kernel nanoda, which reports exactly the axioms `propext`, `Classical.choice` and `Quot.sound`;
+  - `leanchecker --from-export`.
+- All of these checks pass.
+- Negative controls: nanoda rejects the export when `Classical.choice` is removed from its allowed axioms, and both kernels reject an
+  export in which one proof is replaced by the proof of a different theorem.
 
 To accept the two theorems one has to trust:
 
