@@ -1,0 +1,14 @@
+name = "PNTF"
+version = "0.1.0"
+defaultTargets = ["PNTF"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+
+[[lean_lib]]
+name = "PNTF"
+
+[[lean_exe]]
+name = "pntf"
+root = "Main"
