@@ -1,6 +1,6 @@
 # Pythagoras Numbers of Ternary Forms
 
-Authors: to be decided (provisionally Wenqi Zhu, Jingjing Wei and Ping Nie).
+Authors: Wenqi Zhu, Sizhe Cui, Jingjing Wei, Kai Zou and Ping Nie.
 
 The [paper](paper/main.pdf) and its [LaTeX source](paper/main.tex) prove the uniform ternary Pythagoras theorem and record the model four-fold extension.
 
