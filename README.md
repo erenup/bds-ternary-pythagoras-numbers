@@ -3,6 +3,7 @@
 Authors: Wenqi Zhu, Sizhe Cui, Jingjing Wei, Kai Zou and Ping Nie.
 
 The [paper](paper/main.pdf) and its [LaTeX source](paper/main.tex) prove the uniform ternary Pythagoras theorem and record the model four-fold extension.
+The paper is also available on arXiv: [arXiv:2612.05189](https://arxiv.org/abs/2612.05189).
 
 ## Main theorem
 For every integer $d\geq2$,
