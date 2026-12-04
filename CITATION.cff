@@ -16,3 +16,21 @@ authors:
 repository-code: "https://github.com/erenup/bds-ternary-pythagoras-numbers"
 license: MIT
 type: software
+preferred-citation:
+  type: unpublished
+  license: CC-BY-SA-4.0
+  title: "Pythagoras Numbers of Ternary Forms"
+  doi: "10.48550/arXiv.2612.05189"
+  url: "https://arxiv.org/abs/2612.05189"
+  year: 2026
+  authors:
+    - family-names: "Zhu"
+      given-names: "Wenqi"
+    - family-names: "Cui"
+      given-names: "Sizhe"
+    - family-names: "Wei"
+      given-names: "Jingjing"
+    - family-names: "Zou"
+      given-names: "Kai"
+    - family-names: "Nie"
+      given-names: "Ping"
